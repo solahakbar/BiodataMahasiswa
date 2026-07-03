@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Aplikasi Biodata Mahasiswa</title>
+<style>
+  :root{
+    --bg: #eef1f5;
+    --panel: #ffffff;
+    --border: #c7ccd4;
+    --accent: #2f5fa8;
+    --accent-dark: #24457d;
+    --text: #1e2430;
+    --mono-bg: #1b1f27;
+    --mono-text: #7ee787;
+  }
+  * { box-sizing: border-box; }
+  body{
+    margin:0;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding: 24px;
+  }
+  .window{
+    width: 480px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(20,30,50,0.15);
+    overflow:hidden;
+  }
+  .titlebar{
+    background: linear-gradient(180deg, #3a68ad, #2f5fa8);
+    color:#fff;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .content{ padding: 16px; }
+  fieldset{
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px;
+    margin: 0 0 14px 0;
+  }
+  legend{
+    padding: 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .field{
+    display:flex;
+    align-items:center;
+    margin-bottom: 10px;
+  }
+  .field:last-child{ margin-bottom:0; }
+  .field label{ width: 130px; font-size: 13px; color: var(--text); }
+  .field input{
+    flex:1;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 13px;
+    outline: none;
+  }
+  .field input:focus{
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(47,95,168,0.15);
+  }
+  .buttons{
+    display:flex;
+    justify-content:center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  button{
+    padding: 7px 20px;
+    font-size: 13px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    background: #f4f6f9;
+    color: var(--text);
+  }
+  button:hover{ background:#e6eaf0; }
+  button.primary{ background: var(--accent); border-color: var(--accent-dark); color: #fff; }
+  button.primary:hover{ background: var(--accent-dark); }
+  .output{
+    background: var(--mono-bg);
+    color: var(--mono-text);
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 13px;
+    padding: 12px;
+    border-radius: 4px;
+    min-height: 140px;
+    white-space: pre-wrap;
+    line-height: 1.5;
+  }
+  .output .placeholder{ color: #6b7280; font-style: italic; }
+  .warning{
+    background: #fdecea;
+    color: #b3261e;
+    border: 1px solid #f2b8b5;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    margin-bottom: 12px;
+    display: none;
+  }
+  .field input.invalid{ border-color: #b3261e; box-shadow: 0 0 0 2px rgba(179,38,30,0.12); }
+</style>
+</head>
+<body>
+
+<div class="window">
+  <div class="titlebar">Aplikasi Biodata Mahasiswa</div>
+  <div class="content">
+
+    <div class="warning" id="warning">Data belum lengkap. Mohon isi semua kolom.</div>
+
+    <fieldset>
+      <legend>Input Data</legend>
+      <div class="field">
+        <label for="nim">NIM</label>
+        <input type="text" id="nim" placeholder="Contoh: 3202301907">
+      </div>
+      <div class="field">
+        <label for="nama">Nama</label>
+        <input type="text" id="nama" placeholder="Nama lengkap">
+      </div>
+      <div class="field">
+        <label for="prodi">Program Studi</label>
+        <input type="text" id="prodi" placeholder="Contoh: Teknik Informatika">
+      </div>
+    </fieldset>
+
+    <div class="buttons">
+      <button class="primary" onclick="tampilkanData()">Tampilkan</button>
+      <button onclick="resetData()">Reset</button>
+    </div>
+
+    <fieldset>
+      <legend>Output</legend>
+      <div class="output" id="output"><span class="placeholder">Belum ada data ditampilkan.</span></div>
+    </fieldset>
+
+  </div>
+</div>
+
+<script>
+  function tampilkanData(){
+    const inputNim = document.getElementById('nim');
+    const inputNama = document.getElementById('nama');
+    const inputProdi = document.getElementById('prodi');
+    const warning = document.getElementById('warning');
+    const output = document.getElementById('output');
+
+    const nim = inputNim.value.trim();
+    const nama = inputNama.value.trim();
+    const prodi = inputProdi.value.trim();
+
+    let valid = true;
+    [ [inputNim, nim], [inputNama, nama], [inputProdi, prodi] ].forEach(([el, val]) => {
+      if (val === ''){
+        el.classList.add('invalid');
+        valid = false;
+      } else {
+        el.classList.remove('invalid');
+      }
+    });
+
+    if (!valid){
+      warning.style.display = 'block';
+      return;
+    }
+
+    warning.style.display = 'none';
+
+    const hasil =
+`========== BIODATA MAHASISWA ==========
+
+NIM           : ${nim}
+Nama          : ${nama}
+Program Studi : ${prodi}`;
+
+    output.textContent = hasil;
+  }
+
+  function resetData(){
+    const inputNim = document.getElementById('nim');
+    const inputNama = document.getElementById('nama');
+    const inputProdi = document.getElementById('prodi');
+
+    inputNim.value = '';
+    inputNama.value = '';
+    inputProdi.value = '';
+
+    [inputNim, inputNama, inputProdi].forEach(el => el.classList.remove('invalid'));
+    document.getElementById('warning').style.display = 'none';
+
+    const output = document.getElementById('output');
+    output.innerHTML = '<span class="placeholder">Belum ada data ditampilkan.</span>';
+  }
+</script>
+
+</body>
+</html>
